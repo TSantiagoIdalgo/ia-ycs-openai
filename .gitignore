@@ -1,0 +1,22 @@
+# Build outputs
+server/dist/
+webapp/dist/
+webapp/node_modules/
+dist/
+*.tar.gz
+coverage.out
+
+# Go
+*.exe
+*.test
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,131 @@
+{
+  "id": "com.ycspr.ia-gateway-plugin",
+  "name": "YCS IA Gateway Plugin",
+  "description": "Integrates Mattermost with an external AI Gateway. Use @ia or /ia to interact with AI.",
+  "homepage_url": "https://github.com/ycspr/mattermost-ia-plugin",
+  "support_url": "https://github.com/ycspr/mattermost-ia-plugin/issues",
+  "icon_path": "assets/icon.svg",
+  "version": "1.0.0",
+  "min_server_version": "7.0.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/dist/plugin-linux-amd64",
+      "linux-arm64": "server/dist/plugin-linux-arm64",
+      "darwin-amd64": "server/dist/plugin-darwin-amd64",
+      "windows-amd64": "server/dist/plugin-windows-amd64.exe"
+    }
+  },
+  "webapp": {
+    "bundle_path": "webapp/dist/main.js"
+  },
+  "settings_schema": {
+    "header": "Configure the IA Gateway Plugin to connect Mattermost with your AI Gateway service.",
+    "footer": "For support, visit the plugin repository.",
+    "settings": [
+      {
+        "key": "GatewayURL",
+        "display_name": "AI Gateway URL",
+        "type": "text",
+        "help_text": "The base URL of the AI Gateway service (e.g. http://ai-gateway:8000).",
+        "placeholder": "http://ai-gateway:8000",
+        "default": ""
+      },
+      {
+        "key": "GatewayAPIKey",
+        "display_name": "AI Gateway API Key",
+        "type": "text",
+        "help_text": "Bearer token used to authenticate requests to the AI Gateway (matches the API_KEY env var on the gateway). Stored securely in the Mattermost database.",
+        "placeholder": "change-me-in-production",
+        "default": ""
+      },
+      {
+        "key": "OpenAIKey",
+        "display_name": "OpenAI API Key",
+        "type": "text",
+        "help_text": "Your OpenAI API key (sk-…). Forwarded to the AI Gateway per-request so it can call OpenAI on your behalf.",
+        "placeholder": "sk-…",
+        "default": ""
+      },
+      {
+        "key": "RequestTimeoutSeconds",
+        "display_name": "Request Timeout (seconds)",
+        "type": "text",
+        "help_text": "Timeout in seconds for requests to the AI Gateway. Increase this value if using a slow local LLM (Ollama). Default: 600.",
+        "placeholder": "600",
+        "default": "600"
+      },
+      {
+        "key": "MaxMessageLength",
+        "display_name": "Max Message Length (characters)",
+        "type": "text",
+        "help_text": "Maximum number of characters allowed in a user message. 0 = unlimited. Default: 4000.",
+        "placeholder": "4000",
+        "default": "4000"
+      },
+      {
+        "key": "MaxRequestsPerMinute",
+        "display_name": "Rate Limit (requests per minute per user)",
+        "type": "text",
+        "help_text": "Maximum number of AI requests a single user can make per minute. 0 = disabled. Default: 10.",
+        "placeholder": "10",
+        "default": "10"
+      },
+      {
+        "key": "MaxRetries",
+        "display_name": "Max Retries on Failure",
+        "type": "text",
+        "help_text": "Number of retry attempts if the AI Gateway returns a transient error. Default: 2.",
+        "placeholder": "2",
+        "default": "2"
+      },
+      {
+        "key": "JiraBaseURL",
+        "display_name": "Jira Base URL",
+        "type": "text",
+        "help_text": "Base URL of your Jira instance (e.g. https://yourcompany.atlassian.net).",
+        "placeholder": "https://yourcompany.atlassian.net",
+        "default": ""
+      },
+      {
+        "key": "JiraUserEmail",
+        "display_name": "Jira User Email",
+        "type": "text",
+        "help_text": "Email address of the Jira account used for API authentication.",
+        "placeholder": "bot@yourcompany.com",
+        "default": ""
+      },
+      {
+        "key": "JiraAPIToken",
+        "display_name": "Jira API Token",
+        "type": "text",
+        "help_text": "Jira API token (generated at id.atlassian.com > Security > API tokens). Stored securely.",
+        "placeholder": "ATATT3x…",
+        "default": ""
+      },
+      {
+        "key": "JiraProjects",
+        "display_name": "Jira Projects (comma-separated)",
+        "type": "text",
+        "help_text": "Comma-separated list of Jira project keys to query (e.g. YIB,BACKEND,FRONTEND). Leave empty to query all accessible projects.",
+        "placeholder": "YIB,BACKEND",
+        "default": ""
+      },
+      {
+        "key": "SwaggerURLs",
+        "display_name": "Swagger / OpenAPI URLs (comma-separated)",
+        "type": "text",
+        "help_text": "Comma-separated URLs to swagger.json or openapi.json specs. These are indexed into the AI Gateway on plugin startup. Format: service-name|https://url.to/swagger.json (use | to provide a friendly name, or just the URL).",
+        "placeholder": "my-api|https://api.example.com/swagger.json,other-api|https://other.example.com/openapi.json",
+        "default": ""
+      },
+      {
+        "key": "BitbucketWorkspace",
+        "display_name": "Bitbucket Workspace",
+        "type": "text",
+        "help_text": "Your Bitbucket workspace slug (e.g. 'mycompany'). Found in the URL: bitbucket.org/{workspace}/. Authentication reuses the Jira credentials above (same Atlassian account).",
+        "placeholder": "mycompany",
+        "default": ""
+      }
+    ]
+  }
+}
